@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package media;
+
+service MediaUpload {
+  rpc Upload(stream UploadRequest) returns (stream UploadResponse);
+  rpc GetQueueStatus(EmptyRequest) returns (QueueStatus);
+}
+
+message UploadRequest {
+  string filename = 1;
+  bytes data = 2;
+}
+
+message UploadResponse {
+  bool success = 1;
+  string message = 2;
+  int32 queue_length = 3;
+  bool queue_full = 4;
+  string hash = 5;
+  bool is_duplicate = 6;
+}
+
+message QueueStatus {
+  int32 current_length = 1;
+  int32 max_length = 2;
+  bool is_full = 3;
+  int64 videos_dropped = 4;
+}
+
+message EmptyRequest {
+}

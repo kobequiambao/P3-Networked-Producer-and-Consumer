@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media Upload Service</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎬 Media Upload Service</h1>
+        <p>Video Management Console</p>
+      </header>
+
+      <div class="config-info" id="configInfo">
+        <p><strong>Loading configuration...</strong></p>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Total Videos</h3>
+          <div class="number" id="totalVideos">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Videos Dropped</h3>
+          <div class="number" id="droppedVideos">--</div>
+        </div>
+        <div class="stat-card">
+          <h3>Queue Status</h3>
+          <div class="number" id="queueStatus">--</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-refresh" onclick="loadVideos()">
+          🔄 Refresh Videos
+        </button>
+      </div>
+
+      <div id="content">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Loading videos...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="videoModal">
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <video class="modal-video" id="modalVideo" controls></video>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
